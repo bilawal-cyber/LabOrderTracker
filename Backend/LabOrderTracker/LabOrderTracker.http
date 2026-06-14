@@ -1,0 +1,6 @@
+@LabOrderTracker_HostAddress = http://localhost:5215
+
+GET {{LabOrderTracker_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

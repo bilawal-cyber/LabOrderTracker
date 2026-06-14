@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Orders</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+
+  <h1>Lab Orders</h1>
+  <p class="subtitle">Submit and track laboratory test orders</p>
+
+  <!-- Form Card -->
+  <div class="card">
+    <div class="card-title">New Order</div>
+
+    <div class="network-error" id="network-error"></div>
+
+    <div class="field">
+      <label for="patientName">Patient name</label>
+      <input type="text" id="patientName" placeholder="Full name" autocomplete="off" />
+      <div class="field-error" id="err-patientName"></div>
+    </div>
+
+    <div class="field">
+      <label for="testType">Test type</label>
+      <div class="select-wrap">
+        <select id="testType">
+          <option value="">Select a test</option>
+          <option value="CBC">CBC</option>
+          <option value="BMP">BMP</option>
+          <option value="Lipid Panel">Lipid Panel</option>
+          <option value="UA">UA</option>
+        </select>
+      </div>
+      <div class="field-error" id="err-testType"></div>
+    </div>
+
+    <div class="field">
+      <label>Priority</label>
+      <div class="toggle-group">
+        <input type="radio" name="priority" id="priority-routine" value="Routine" checked />
+        <label for="priority-routine">Routine</label>
+        <input type="radio" name="priority" id="priority-stat" value="STAT" />
+        <label for="priority-stat">STAT</label>
+      </div>
+      <div class="field-error" id="err-priority"></div>
+    </div>
+
+    <div class="field">
+      <label for="collectionDate">Collection date</label>
+      <input type="date" id="collectionDate" />
+      <div class="field-error" id="err-collectionDate"></div>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitOrder()">
+      <div class="spinner" id="spinner"></div>
+      <span id="submitLabel">Submit order</span>
+    </button>
+  </div>
+
+  <!-- Orders List Card -->
+  <div class="card">
+    <div class="orders-header">
+      <div class="card-title">Submitted Orders</div>
+      <span class="count-badge" id="countBadge">0 orders</span>
+    </div>
+
+    <div id="ordersContainer">
+      <div class="empty-state">No orders yet. Submit one above.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Order submitted successfully</div>
+
+<script src="app.js"></script>
+</body>
+</html>
